@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Excluir Tarefa - TaskManager{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Confirmar Exclusão</h1>
+    <p>Tem certeza que deseja excluir a tarefa: <strong>{{ task.title }}</strong>?</p>
+
+    {% csrf_token %}
+
+    <div class="form-actions">
+        <button type="button" id="btn-confirmar" class="btn btn-danger" onclick="confirmarExclusao()">
+            Sim, excluir
+        </button>
+        <a href="/tasks/" class="btn btn-secondary">Cancelar</a>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+function confirmarExclusao() {
+    const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+
+    fetch(window.location.href, {
+        method: 'DELETE',
+        headers: {
+            'X-CSRFToken': csrfToken
+        }
+    })
+    .then(response => {
+        if (response.ok) {
+            window.location.href = '/tasks/';
+        } else {
+            alert('Erro ao excluir a tarefa.');
+        }
+    });
+}
+</script>
+{% endblock %}
